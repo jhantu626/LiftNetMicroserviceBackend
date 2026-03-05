@@ -13,4 +13,14 @@ public class GlobalExceptionHandler {
                 .message(exception.getMessage())
                 .build();
     }
+
+
+    @ExceptionHandler(DuplicateFoundException.class)
+    public ApiResponse handleDuplicateFoundException(Exception ex){
+        return ApiResponse.builder()
+                .message(ex.getMessage())
+                .status(false)
+                .build();
+    }
+
 }

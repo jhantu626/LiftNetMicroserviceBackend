@@ -1,6 +1,7 @@
 package io.app.service.impl;
 
 import io.app.dto.ApiResponse;
+import io.app.exception.DuplicateFoundException;
 import io.app.exception.ResourceNotFoundException;
 import io.app.model.Company;
 import io.app.repository.CompanyRepository;
@@ -14,15 +15,17 @@ import java.util.Optional;
 @Service
 public class CompanyServiceImpl implements CompanyService {
     private final CompanyRepository repository;
-    private final RepositoryMethodInvocationListener repositoryMethodInvocationListener;
 
-    public CompanyServiceImpl(CompanyRepository repository, RepositoryMethodInvocationListener repositoryMethodInvocationListener){
+    public CompanyServiceImpl(CompanyRepository repository){
         this.repository=repository;
-        this.repositoryMethodInvocationListener = repositoryMethodInvocationListener;
     }
 
     @Override
     public ApiResponse createCompany(Company company) {
+        boolean isExist=repository.existsByName(company.getName());
+        if (isExist){
+            throw new DuplicateFoundException("Company Already Exist!");
+        }
         repository.save(company);
         return ApiResponse.builder()
                 .message("Company Created Successfully")
