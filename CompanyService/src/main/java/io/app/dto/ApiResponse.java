@@ -10,4 +10,6 @@ import lombok.NoArgsConstructor;
 @Builder
 @Data
 public class ApiResponse {
+    private String message;
+    private boolean status;
 }

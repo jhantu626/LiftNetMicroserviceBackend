@@ -5,5 +5,5 @@ import io.app.model.Company;
 
 public interface CompanyService {
     public ApiResponse createCompany(Company company);
-    public Company getCompanyById();
+    public Company getCompanyById(Long id);
 }
